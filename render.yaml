@@ -33,8 +33,9 @@ services:
       - key: ANTHROPIC_API_KEY
         sync: false
 
-  - type: static
+  - type: web
     name: scriptforge-client
+    runtime: static
     buildCommand: cd client && npm install && npm run build
     staticPublishPath: client/dist
     headers:
