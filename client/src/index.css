@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply min-h-screen;
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  }
+  .gradient-hero {
+    background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+  }
+  .gradient-accent {
+    background: linear-gradient(135deg, #F43F5E 0%, #FB7185 100%);
+  }
+}
+
+/* TipTap editor styles */
+.ProseMirror {
+  @apply outline-none min-h-[200px] p-4;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  @apply text-text-tertiary float-left h-0 pointer-events-none;
+  content: attr(data-placeholder);
+}
+.ProseMirror h1 { @apply text-2xl font-bold mb-2; }
+.ProseMirror h2 { @apply text-xl font-semibold mb-2; }
+.ProseMirror h3 { @apply text-lg font-semibold mb-1; }
+.ProseMirror p { @apply mb-2; }
+.ProseMirror ul { @apply list-disc pl-6 mb-2; }
+.ProseMirror ol { @apply list-decimal pl-6 mb-2; }
+.ProseMirror blockquote {
+  @apply border-l-4 border-primary-300 pl-4 italic text-text-secondary;
+}
+.ProseMirror mark {
+  @apply bg-accent-100 text-accent-600 rounded px-0.5;
+}
